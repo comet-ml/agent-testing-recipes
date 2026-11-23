@@ -1,0 +1,95 @@
+name: tool-calls
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+  # For a nightly run in your own repo (where the API key is a secret), add:
+  # schedule:
+  #   - cron: "0 7 * * *"
+
+permissions:
+  contents: read
+  pull-requests: read  # dorny/paths-filter reads the PR's changed files
+
+concurrency:
+  group: tool-calls-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wiring:
+    name: Fake model (every PR)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      # Passes with no API key and no Opik server: a scripted model and opik.record_traces_locally().
+      # The SDK still tries to send the spans, so "401 API key should be provided" and "data loss" lines are expected.
+      - run: uv run pytest 01-langgraph-tool-calls
+
+  changes:
+    name: Did the agent change?
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      agent: ${{ steps.filter.outputs.agent }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            agent:
+              - 'shared/refund_agent/**'
+              - '01-langgraph-tool-calls/cases.jsonl'
+              - '01-langgraph-tool-calls/*.py'
+              - 'pyproject.toml'
+              - 'uv.lock'
+
+  live:
+    name: Live model (3 runs per case)
+    needs: [wiring, changes]
+    # PRs that change the agent, PRs with the run-live label, or by hand.
+    # Fork PRs get no secrets, so the live job only runs for branches in this repo.
+    if: >-
+      always() && needs.wiring.result == 'success' && (
+        github.event_name != 'pull_request' || (
+          github.event.pull_request.head.repo.full_name == github.repository && (
+            needs.changes.outputs.agent == 'true' ||
+            contains(github.event.pull_request.labels.*.name, 'run-live'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Where the experiment goes: your team's Opik (self-hosted URL, or Comet's API key and workspace).
+      # No Opik server runs in CI.
+      OPIK_URL_OVERRIDE: ${{ secrets.OPIK_URL_OVERRIDE }}
+      OPIK_API_KEY: ${{ secrets.OPIK_API_KEY }}
+      OPIK_WORKSPACE: ${{ secrets.OPIK_WORKSPACE }}
+      # A run someone asked for (by hand or with the label) fails when a secret is missing; an automatic one skips.
+      ASKED_FOR: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-live') }}
+      TRIALS: "3"
+      MIN_PASS_RATE: "0.9"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - name: Run every case 3 times (about $0.60 on claude-sonnet-5-5)
+        run: |
+          # A secret that isn't set arrives as an empty string. Unset it so the Opik SDK doesn't read it as a setting.
+          for name in OPIK_URL_OVERRIDE OPIK_API_KEY OPIK_WORKSPACE; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          missing=""
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then missing="ANTHROPIC_API_KEY"; fi
+          if [ -z "${OPIK_URL_OVERRIDE:-}${OPIK_API_KEY:-}" ]; then missing="$missing OPIK_URL_OVERRIDE-or-OPIK_API_KEY"; fi
+          if [ -n "$missing" ]; then
+            echo "Live job not run. Missing secret(s): $missing" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$ASKED_FOR" = "true" ]; then
+              echo "::error::Missing secret(s): $missing"
+              exit 1
+            fi
+            exit 0
+          fi
+          uv run pytest 01-langgraph-tool-calls -m live -s

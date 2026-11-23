@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+results/
+
+# Opik test suite reports (run_tests writes them to the working directory)
+opik_test_suite_reports/

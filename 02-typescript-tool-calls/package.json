@@ -1,0 +1,31 @@
+{
+  "name": "openai-agents-ts-tool-call-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Test an OpenAI Agents SDK (TypeScript) agent's tool calls in CI, traced with open-source Opik.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.1"
+  },
+  "scripts": {
+    "quickstart": "tsx quickstart.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx evaluate.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.107",
+    "@openai/agents": "0.22.0",
+    "@openai/agents-extensions": "0.22.0",
+    "ai": "7.0.180",
+    "opik": "2.2.155",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
+  }
+}

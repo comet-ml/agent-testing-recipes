@@ -1,0 +1,80 @@
+name: tool-calls-ts
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - "02-typescript-tool-calls/**"
+      - ".github/workflows/tool-calls-ts.yml"
+  # No schedule here: this repo holds no API key. In your own repo, add
+  #   schedule:
+  #     - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tool-calls-ts-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: 02-typescript-tool-calls
+
+jobs:
+  wiring:
+    name: ScriptedModel (every PR)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: 02-typescript-tool-calls/.nvmrc
+          cache: npm
+          cache-dependency-path: 02-typescript-tool-calls/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # No API key, no Opik server: the Agents SDK's ScriptedModel plays the model.
+      - run: npm test
+
+  live:
+    name: Live model (3 runs per case)
+    needs: wiring
+    # By hand, or a PR with the run-live label. Fork PRs get no secrets,
+    # so the live job only runs for branches in this repo.
+    if: >-
+      github.event_name != 'pull_request' || (
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.labels.*.name, 'run-live'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Log to your team's Opik (self-hosted or Comet). No Opik server runs in CI.
+      OPIK_URL_OVERRIDE: ${{ secrets.OPIK_URL_OVERRIDE }}
+      OPIK_API_KEY: ${{ secrets.OPIK_API_KEY }}
+      OPIK_WORKSPACE: ${{ secrets.OPIK_WORKSPACE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: 02-typescript-tool-calls/.nvmrc
+          cache: npm
+          cache-dependency-path: 02-typescript-tool-calls/package-lock.json
+      - run: npm ci
+      - name: Run every case 3 times, fail under 90%, on a case that never passes or on any wrong refund
+        run: |
+          # A secret that isn't set arrives as "", which the Opik SDK reads as a setting.
+          for name in OPIK_URL_OVERRIDE OPIK_API_KEY OPIK_WORKSPACE; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::No ANTHROPIC_API_KEY secret. The live job needs it; add it under Settings > Secrets."
+            exit 1
+          fi
+          if [ -z "${OPIK_URL_OVERRIDE:-}" ] && [ -z "${OPIK_API_KEY:-}" ]; then
+            echo "::error::No Opik to log to. Add OPIK_URL_OVERRIDE (your self-hosted Opik), or OPIK_API_KEY and OPIK_WORKSPACE (Comet)."
+            exit 1
+          fi
+          npx tsx evaluate.ts --runs 3 --min-pass 0.9 --max-usd 3
