@@ -21,8 +21,8 @@ jobs:
     name: Fake model (every PR)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
       # Passes with no API key and no Opik server: a scripted model and opik.record_traces_locally().
       # The SDK still tries to send the spans, so "401 API key should be provided" and "data loss" lines are expected.
@@ -35,8 +35,8 @@ jobs:
     outputs:
       agent: ${{ steps.filter.outputs.agent }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           filters: |
@@ -72,8 +72,8 @@ jobs:
       TRIALS: "3"
       MIN_PASS_RATE: "0.9"
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
       - name: Run every case 3 times (about $0.60 on claude-sonnet-5-5)
         run: |
