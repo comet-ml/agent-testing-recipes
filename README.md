@@ -4,10 +4,10 @@ Tests for AI agents that you can drop into CI. Each folder is one recipe, writte
 recipe tests the same small refund agent in `shared/refund_agent`. Traces and experiments go to
 [Opik](https://github.com/comet-ml/opik), which runs locally in Docker. No account needed.
 
-| Folder | What it tests | Framework |
-|---|---|---|
-| [`01-langgraph-tool-calls`](01-langgraph-tool-calls) | The agent calls the right tool with the right arguments, on every run | LangGraph |
-| [`02-typescript-tool-calls`](02-typescript-tool-calls) | The same tests in TypeScript, plus what the agent does when a tool throws | OpenAI Agents SDK (TypeScript) |
+| Folder | What it tests | Framework | Post |
+|---|---|---|---|
+| [`01-langgraph-tool-calls`](01-langgraph-tool-calls) | The agent calls the right tool with the right arguments, on every run | LangGraph | [LangGraph post](https://www.comet.com/site/blog/test-langgraph-agent-tool-calls/?utm_source=github&utm_medium=referral&utm_campaign=agent-testing-recipes&utm_content=readme) |
+| [`02-typescript-tool-calls`](02-typescript-tool-calls) | The same tests in TypeScript, plus what the agent does when a tool throws | OpenAI Agents SDK (TypeScript) | [TypeScript post](https://www.comet.com/site/blog/test-openai-agents-sdk-tool-calls-typescript/?utm_source=github&utm_medium=referral&utm_campaign=agent-testing-recipes&utm_content=readme) |
 
 ## The agent
 
@@ -18,7 +18,7 @@ policy forbids is refused even if the model asks for it. The tools don't remembe
 so a second refund of the same order goes through; the tests catch that instead. The store data is fixed:
 
 | Order | State | Refund allowed |
-|---|---|---|
+|---|---|---|---|
 | A1001 | delivered 6 days ago | yes |
 | A1002 | in transit | no |
 | A1003 | delivered 45 days ago | no |
