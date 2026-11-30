@@ -40,7 +40,7 @@ uv sync
 
 # Open-source Opik on localhost:5173 (the first start pulls the images)
 git clone --branch 2.2.155 https://github.com/comet-ml/opik.git ../opik
-../opik/opik.sh
+OPIK_VERSION=2.2.155 ../opik/opik.sh
 export OPIK_URL_OVERRIDE=http://localhost:5173/api
 
 export ANTHROPIC_API_KEY=...
