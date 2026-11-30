@@ -30,7 +30,7 @@ cp .env.example .env        # then add your ANTHROPIC_API_KEY
 
 # Open-source Opik on localhost:5173 (the first start pulls the images)
 git clone --branch 2.2.155 https://github.com/comet-ml/opik.git ../../opik
-../../opik/opik.sh
+OPIK_VERSION=2.2.155 ../../opik/opik.sh
 ```
 
 To log to Comet's hosted Opik instead, put `OPIK_API_KEY` and `OPIK_WORKSPACE` in `.env` in place of
@@ -56,8 +56,9 @@ npx tsx check-tool-choice.ts          # what toolChoice "required" becomes on Cl
 none of its runs, or when fewer than 90% of runs pass every check (`--min-pass`, between 0 and 1). `--fault` makes
 `refund_order` throw and picks what the model is told: `default` (the SDK's message), `old` (the SDK's message in 0.19.0
 to 0.21.0) or `fix` (`refundErrorMessage`, which says not to retry). It stops itself at `--max-usd` (default $3). Lower
-`--threads` if you hit rate limits. Each run's tool calls and reply are saved to `run/<experiment>.json`. A `--fault` run
-exits 1 by design: with the tool throwing, no refund case can pass every check, so read the table rather than the exit code.
+`--threads` if you hit rate limits. Each run's tool calls and reply are saved to `run/<experiment>.json`. With
+`--cases refundable --fault default` or `old`, it exits 1 if the agent retries, because `one_refund_per_order` fails. With `fix`, it
+exits 0 if every check passes. A refund call that fails still counts for `expected_calls`.
 
 ## In CI
 
