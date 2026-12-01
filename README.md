@@ -8,6 +8,7 @@ recipe tests the same small refund agent in `shared/refund_agent`. Traces and ex
 |---|---|---|---|
 | [`01-langgraph-tool-calls`](01-langgraph-tool-calls) | The agent calls the right tool with the right arguments, on every run | LangGraph | [LangGraph post](https://www.comet.com/site/blog/test-langgraph-agent-tool-calls/?utm_source=github&utm_medium=referral&utm_campaign=agent-testing-recipes&utm_content=readme) |
 | [`02-typescript-tool-calls`](02-typescript-tool-calls) | The same tests in TypeScript, plus what the agent does when a tool throws | OpenAI Agents SDK (TypeScript) | [TypeScript post](https://www.comet.com/site/blog/test-openai-agents-sdk-tool-calls-typescript/?utm_source=github&utm_medium=referral&utm_campaign=agent-testing-recipes&utm_content=readme) |
+| [`03-switching-models`](03-switching-models) | What changes in the agent's tool calls when you switch models | LangGraph | Coming soon |
 
 ## The agent
 
