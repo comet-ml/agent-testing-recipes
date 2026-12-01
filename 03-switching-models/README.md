@@ -29,10 +29,10 @@ uv run python 03-switching-models/compare_models.py --cases 03-switching-models/
 
 `--models` takes any Anthropic model with a price in `PRICES`, and `model@effort` sets an effort level
 (`claude-haiku-5-5@high`). Without one, each model runs at its API defaults, which is what you get when you only change
-the model string. `--max-usd` stops the run when the estimated spend passes it (default $18). Every run lands in
-`run/<date>/` as JSONL, with `summary.md` and `summary.json` (another `--cases` file goes to
-`run/<date>-<file name>/`). `--summary-only` rebuilds the summary from the JSONL without calling a model (use `--out` to
-point it at the run's folder).
+the model string. Once the estimated spend passes `--max-usd` (default $18), no new runs start. Runs already in
+progress still finish, so the total can end up slightly over it. Every run lands in `run/<date>/` as JSONL, with
+`summary.md` and `summary.json` (another `--cases` file goes to `run/<date>-<file name>/`). `--summary-only` rebuilds
+the summary from the JSONL without calling a model (use `--out` to point it at the run's folder).
 
 In Opik, open the dataset `switching-models-cases` in the project `switching-models`, select the experiments and click
 **Compare**.
