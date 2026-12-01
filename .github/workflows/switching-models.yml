@@ -1,0 +1,29 @@
+name: switching-models
+
+# Recipe 03's comparison runner, on a scripted fake model. No API key and no Opik
+# server: the real model comparison runs on your machine (see 03-switching-models/README.md).
+
+on:
+  pull_request:
+    paths:
+      - "03-switching-models/**"
+      - "shared/refund_agent/**"
+      - "01-langgraph-tool-calls/checks.py"
+      - "01-langgraph-tool-calls/cases.jsonl"
+      - "uv.lock"
+      - ".github/workflows/switching-models.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fake-model:
+    name: Comparison wiring (fake model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - run: uv run pytest 03-switching-models

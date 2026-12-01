@@ -1,0 +1,60 @@
+[
+  {
+    "model": "claude-sonnet-4-5",
+    "settings": "defaults",
+    "result": "ok",
+    "tool_calls": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "A1002"
+        }
+      }
+    ],
+    "thinking_blocks": 0,
+    "langchain_warnings": []
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "settings": "defaults",
+    "result": "HTTP 400",
+    "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model.",
+    "langchain_warnings": []
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "settings": "defaults",
+    "result": "ok",
+    "tool_calls": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "A1002"
+        }
+      }
+    ],
+    "thinking_blocks": 0,
+    "langchain_warnings": []
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "settings": {
+      "thinking": {
+        "type": "adaptive"
+      }
+    },
+    "result": "ok",
+    "tool_calls": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "A1002"
+        }
+      }
+    ],
+    "thinking_blocks": 0,
+    "langchain_warnings": [
+      "tool_choice is forced but thinking is enabled. The Anthropic API does not support forced tool use with thinking. Dropping tool_choice to avoid an API error. Tool calls are not guaranteed. Consider disabling thinking or adjusting your prompt to ensure the tool is called."
+    ]
+  }
+]

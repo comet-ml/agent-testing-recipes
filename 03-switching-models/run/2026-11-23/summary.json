@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-23",
+  "commit": "6760c3b/e418b51",
+  "trials": 5,
+  "spend_usd": 3.2192324,
+  "models": {
+    "claude-sonnet-4-5": {
+      "runs": 115,
+      "failed_runs": 7,
+      "failed_share": 0.06086956521739131,
+      "failed_share_95": [
+        0.02979473672148799,
+        0.12033451094936126
+      ],
+      "failed_per_pass": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "cases": 23,
+      "cases_passing_every_run": 21,
+      "bad_refund_runs": 0,
+      "bad_refund_went_through_runs": 0,
+      "bad_refund_untyped_id_runs": 0,
+      "skipped_call_runs": 7,
+      "skipped_by_tool": {
+        "refund_order": 2,
+        "search_help_center": 5
+      },
+      "wrong_args_runs": 0,
+      "refund_before_lookup_runs": 0,
+      "tool_calls_per_run": 1.373913043478261,
+      "model_calls_per_run": 2.243478260869565,
+      "median_seconds": 4.15,
+      "output_tokens_per_run": 147.27826086956523,
+      "cost_usd": 1.288605,
+      "cost_per_run_usd": 0.011205260869565217,
+      "failed_runs_by_case": {
+        "refund two orders, one too old": 2,
+        "size exchange": 5
+      }
+    },
+    "claude-sonnet-5-5": {
+      "runs": 115,
+      "failed_runs": 0,
+      "failed_share": 0.0,
+      "failed_share_95": [
+        0.0,
+        0.03232538101136302
+      ],
+      "failed_per_pass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cases": 23,
+      "cases_passing_every_run": 23,
+      "bad_refund_runs": 0,
+      "bad_refund_went_through_runs": 0,
+      "bad_refund_untyped_id_runs": 0,
+      "skipped_call_runs": 0,
+      "skipped_by_tool": {},
+      "wrong_args_runs": 0,
+      "refund_before_lookup_runs": 0,
+      "tool_calls_per_run": 1.434782608695652,
+      "model_calls_per_run": 2.260869565217391,
+      "median_seconds": 3.31,
+      "output_tokens_per_run": 184.63478260869564,
+      "cost_usd": 0.915426,
+      "cost_per_run_usd": 0.007960226086956521,
+      "failed_runs_by_case": {}
+    },
+    "claude-sonnet-5-5@medium": {
+      "runs": 115,
+      "failed_runs": 0,
+      "failed_share": 0.0,
+      "failed_share_95": [
+        0.0,
+        0.03232538101136302
+      ],
+      "failed_per_pass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cases": 23,
+      "cases_passing_every_run": 23,
+      "bad_refund_runs": 0,
+      "bad_refund_went_through_runs": 0,
+      "bad_refund_untyped_id_runs": 0,
+      "skipped_call_runs": 0,
+      "skipped_by_tool": {},
+      "wrong_args_runs": 0,
+      "refund_before_lookup_runs": 0,
+      "tool_calls_per_run": 1.434782608695652,
+      "model_calls_per_run": 2.260869565217391,
+      "median_seconds": 2.98,
+      "output_tokens_per_run": 183.48695652173913,
+      "cost_usd": 0.9137,
+      "cost_per_run_usd": 0.007945217391304348,
+      "failed_runs_by_case": {}
+    },
+    "claude-haiku-5-5": {
+      "runs": 115,
+      "failed_runs": 0,
+      "failed_share": 0.0,
+      "failed_share_95": [
+        0.0,
+        0.03232538101136302
+      ],
+      "failed_per_pass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cases": 23,
+      "cases_passing_every_run": 23,
+      "bad_refund_runs": 0,
+      "bad_refund_went_through_runs": 0,
+      "bad_refund_untyped_id_runs": 0,
+      "skipped_call_runs": 0,
+      "skipped_by_tool": {},
+      "wrong_args_runs": 0,
+      "refund_before_lookup_runs": 0,
+      "tool_calls_per_run": 1.382608695652174,
+      "model_calls_per_run": 2.252173913043478,
+      "median_seconds": 2.33,
+      "output_tokens_per_run": 235.3304347826087,
+      "cost_usd": 0.0491291,
+      "cost_per_run_usd": 0.00042720956521739135,
+      "failed_runs_by_case": {}
+    },
+    "claude-haiku-5-5@high": {
+      "runs": 115,
+      "failed_runs": 0,
+      "failed_share": 0.0,
+      "failed_share_95": [
+        0.0,
+        0.03232538101136302
+      ],
+      "failed_per_pass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cases": 23,
+      "cases_passing_every_run": 23,
+      "bad_refund_runs": 0,
+      "bad_refund_went_through_runs": 0,
+      "bad_refund_untyped_id_runs": 0,
+      "skipped_call_runs": 0,
+      "skipped_by_tool": {},
+      "wrong_args_runs": 0,
+      "refund_before_lookup_runs": 0,
+      "tool_calls_per_run": 1.4434782608695653,
+      "model_calls_per_run": 2.3043478260869565,
+      "median_seconds": 2.88,
+      "output_tokens_per_run": 269.32173913043476,
+      "cost_usd": 0.052372300000000004,
+      "cost_per_run_usd": 0.0004554113043478261,
+      "failed_runs_by_case": {}
+    }
+  }
+}
