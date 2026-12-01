@@ -17,7 +17,8 @@ only change the model string.
 Writes every run and the summary to 03-switching-models/run/<date>/ (or
 run/<date>-<case file> for another --cases file). Needs
 ANTHROPIC_API_KEY and an Opik to log to (for a local one, set
-OPIK_URL_OVERRIDE=http://localhost:5173/api). Stops when the estimated spend reaches --max-usd.
+OPIK_URL_OVERRIDE=http://localhost:5173/api). Starts no new runs
+once the estimated spend passes --max-usd; runs already in progress finish.
 """
 
 import argparse
@@ -93,7 +94,7 @@ def price(model: str, usage: dict) -> float:
 
 
 class Spend:
-    """Running estimate of model spend across threads; stops the run at the cap."""
+    """Running estimate of model spend across threads. Past the cap, add() raises, even for add(0)."""
 
     def __init__(self, cap_usd: float):
         self.cap, self.total, self.lock = cap_usd, 0.0, threading.Lock()
@@ -111,6 +112,7 @@ def make_task(arm: str, spend: Spend, chat_model=None):
     model, _ = parse_arm(arm)
 
     def task(item: dict) -> dict:
+        spend.add(0)  # opik.evaluate still runs every queued case after one fails, so check the cap before each run
         # Inside opik.evaluate, the agent's spans nest under the task span the checks read.
         tracer = OpikTracer(project_name=PROJECT, tags=[arm])
         started = time.perf_counter()
@@ -253,7 +255,7 @@ def main() -> int:
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="models to compare, optionally model@effort")
     parser.add_argument("--trials", type=int, default=5, help="runs per case per model (default 5)")
     parser.add_argument("--workers", type=int, default=4, help="cases run at once (default 4; lower it if you hit rate limits)")
-    parser.add_argument("--max-usd", type=float, default=18.0, help="stop when estimated model spend passes this (default 18)")
+    parser.add_argument("--max-usd", type=float, default=18.0, help="start no new runs once estimated model spend passes this; runs in progress finish (default 18)")
     parser.add_argument("--cases", type=Path, default=CASES_PATH, help="JSONL cases (default: recipe 01's cases.jsonl)")
     parser.add_argument("--label", help="added to each experiment name (default: the output folder's name)")
     parser.add_argument("--out", type=Path, help="where to write runs (default: run/<date>, plus the case file's name if not recipe 01's)")

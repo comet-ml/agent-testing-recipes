@@ -113,6 +113,19 @@ def test_spend_cap_stops_the_run():
         spend.add(0.02)
 
 
+def test_no_model_call_after_the_spend_cap():
+    # opik.evaluate still runs every queued case after one fails, so each run has to check the cap
+    # before it calls the model.
+    replies = iter([AIMessage(content="Done.")])
+    spend = Spend(0.05)
+    task = make_task("claude-haiku-5-5", spend, chat_model=ScriptedModel(messages=replies))
+    with pytest.raises(RuntimeError):
+        spend.add(0.06)
+    with pytest.raises(RuntimeError, match="passed the"):
+        task(CASES["order status"])
+    assert next(replies, None) is not None, "the model was called after the cap"
+
+
 def test_arms_and_noise_floor():
     assert parse_arm("claude-haiku-5-5@high") == ("claude-haiku-5-5", "high")
     assert parse_arm("claude-sonnet-5-5") == ("claude-sonnet-5-5", None)
