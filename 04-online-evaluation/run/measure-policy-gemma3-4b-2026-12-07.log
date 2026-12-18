@@ -1,0 +1,22 @@
+online-eval-gemma3-4b-rate1.0-policy-2026-12-07-1-113850: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-1-113850" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251cd-2c11-7385-a833-eefa0db67cb0&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (1s)
+  3 of 34 traces scored (11s)
+  15 of 45 traces scored (21s)
+  26 of 57 traces scored (32s)
+  31 of 62 traces scored (42s)
+{"date": "2026-12-07", "model": "gemma3:4b", "sampling_rate": 1.0, "policy": true, "repeat": 1, "project": "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-1-113850", "seconds": 43, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 5, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate1.0-policy-2026-12-07-2-113933: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-2-113933" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251cd-d56f-7420-bb7e-152f52450a78&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  14 of 45 traces scored (11s)
+  27 of 58 traces scored (21s)
+  31 of 62 traces scored (32s)
+{"date": "2026-12-07", "model": "gemma3:4b", "sampling_rate": 1.0, "policy": true, "repeat": 2, "project": "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-2-113933", "seconds": 33, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 5, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate1.0-policy-2026-12-07-3-114006: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-3-114006" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251ce-56cf-7966-9c39-5fb19489334b&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  12 of 43 traces scored (11s)
+  26 of 57 traces scored (21s)
+  31 of 62 traces scored (32s)
+{"date": "2026-12-07", "model": "gemma3:4b", "sampling_rate": 1.0, "policy": true, "repeat": 3, "project": "online-eval-gemma3-4b-rate1.0-policy-2026-12-07-3-114006", "seconds": 33, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 5, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}

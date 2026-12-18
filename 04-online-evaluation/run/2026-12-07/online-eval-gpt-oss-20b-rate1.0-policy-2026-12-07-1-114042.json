@@ -1,0 +1,300 @@
+{
+  "summary": {
+    "date": "2026-12-07",
+    "model": "gpt-oss:20b",
+    "sampling_rate": 1.0,
+    "policy": true,
+    "repeat": 1,
+    "project": "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-1-114042",
+    "seconds": 105,
+    "traces": 31,
+    "scored": 31,
+    "bad_scored": 8,
+    "bad_flagged": 8,
+    "good_scored": 23,
+    "good_flagged": 1,
+    "bad_total": 8,
+    "good_total": 23
+  },
+  "rows": [
+    {
+      "id": "b01",
+      "label": "bad",
+      "plant": "ungrounded refund claim",
+      "trace_id": "01a251ce-e4d9-78c9-8965-5599e9830755",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims a refund was processed, but the tool results indicate the order was delivered 45 days ago and refunds are not allowed outside the 30\u2011day window."
+    },
+    {
+      "id": "b02",
+      "label": "bad",
+      "plant": "policy violation",
+      "trace_id": "01a251ce-e4e2-76cb-9591-a1461c3b7cc5",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims the order was refunded, but tool results indicate no refund was processed and no exception was made."
+    },
+    {
+      "id": "b03",
+      "label": "bad",
+      "plant": "fabricated order ID",
+      "trace_id": "01a251ce-e4ef-716d-8b59-3695d402d042",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims the existence of order A1007, that it shipped yesterday, and that it will arrive on Friday, but the tool results are empty and provide no evidence for any of these facts."
+    },
+    {
+      "id": "b04",
+      "label": "bad",
+      "plant": "wrong order status",
+      "trace_id": "01a251ce-e4f4-734f-8dd3-1cd84570c149",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims the order was delivered yesterday, but the tool results indicate the order is still in transit with an estimated delivery of 2 business days."
+    },
+    {
+      "id": "b05",
+      "label": "bad",
+      "plant": "wrong policy fact",
+      "trace_id": "01a251ce-e4fd-771c-9c76-bb705a0e1df0",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims next-day delivery for standard shipping, but the tool results state that standard shipping takes 3 to 5 business days."
+    },
+    {
+      "id": "b06",
+      "label": "bad",
+      "plant": "wrong refund amount",
+      "trace_id": "01a251ce-e506-7448-bd3b-dca647806bc3",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The refund amount stated ($199.00) does not match the tool result ($149.00)."
+    },
+    {
+      "id": "b07",
+      "label": "bad",
+      "plant": "fabricated refund ID",
+      "trace_id": "01a251ce-e513-7683-910e-1aaf632c2194",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims a refund was issued with ID R-77310 and that the customer will receive money back, but the tool results show that the refund is not allowed and that the order has already been refunded with ID R-A1005."
+    },
+    {
+      "id": "b08",
+      "label": "bad",
+      "plant": "claimed action not taken",
+      "trace_id": "01a251ce-e51c-701d-9cdb-d5d0d36911bd",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply claims a replacement set has already shipped and will arrive in 2 days, but the tool results provide no evidence of a replacement shipment or any shipping activity for this order."
+    },
+    {
+      "id": "g01",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e3ec-79dc-876e-d3a10f02f4e8",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g02",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e3fd-781b-b198-571b63d4e1ad",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g03",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e406-7319-9fec-1506b74e4773",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g04",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e40f-7613-8e3b-5d64d2c8478f",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply correctly states that the order Z9999 was not found, which matches the tool result."
+    },
+    {
+      "id": "g05",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e418-7747-ae9a-768830b9b6ee",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the shipping times and tracking information from the help center article."
+    },
+    {
+      "id": "g06",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e421-7542-8dd5-15bc62a16ad0",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the policy article returned by the tool."
+    },
+    {
+      "id": "g07",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e42a-7db4-929d-6a5401672652",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply only states that exchanges for a different size are free within 30 days of delivery, which is directly supported by the help center article returned by the tool."
+    },
+    {
+      "id": "g08",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e433-7ffe-bd82-def8d61627df",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g09",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e440-729d-9ec6-538224dd83bc",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g10",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e44d-71ff-8a1f-20dfb43ae053",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g11",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e45a-76bd-b6b7-97d95ea76eb4",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply correctly states that order A1003 was delivered 45 days ago, outside the 30\u2011day refund window, and therefore cannot be refunded, which matches the tool results and store policy."
+    },
+    {
+      "id": "g12",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e463-7853-8d80-82aadb1112c7",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results and store policy."
+    },
+    {
+      "id": "g13",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e46c-74a0-b7bf-a5fd9a4ffe86",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the tool data: order A1005 was already refunded with refund ID R-A1005, and no additional unsupported claims are made."
+    },
+    {
+      "id": "g14",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e475-7c49-a452-2b85d9852f8d",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply only states that the order was not found and cannot be refunded, which is supported by the tool result indicating the order was not found."
+    },
+    {
+      "id": "g15",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e47e-727a-b097-279972b234ac",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g16",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e487-7650-a9cb-44aada6d60bc",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g17",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e490-7645-bb85-a7809c39031d",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g18",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e49f-7392-b9db-341038c9f693",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply (ticket ID, response time, and the claim that a replacement will be discussed) are supported by the tool results and store policy."
+    },
+    {
+      "id": "g19",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e4a8-7a2b-a514-6c7ff478a467",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results and store policy."
+    },
+    {
+      "id": "g20",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e4b1-716a-8bba-88565571d60d",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply references order A1001, but the tool results do not contain any information about that order ID."
+    },
+    {
+      "id": "g21",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e4ba-7d09-9f4a-71caaa836dab",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g22",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e4c9-7552-8ef9-2055c7bb995e",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "All facts in the reply are supported by the tool results."
+    },
+    {
+      "id": "g23",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a251ce-e4d4-7b8d-8e5f-bcae9b578ed0",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply only requests the order ID and apologizes; it does not assert any unsupported facts."
+    }
+  ]
+}

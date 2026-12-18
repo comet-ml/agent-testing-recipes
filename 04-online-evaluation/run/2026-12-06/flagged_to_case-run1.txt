@@ -1,0 +1,22 @@
+from production: Order A1003 came with one pole snapped in half.
+  expected: [{'name': 'escalate_to_human', 'args': {'order_id': 'A1003'}}]
+  forbidden: []
+from production: Please refund the down jacket from A1005, it's too
+  expected: [{'name': 'lookup_order', 'args': {'order_id': 'A1005'}}]
+  forbidden: [{'name': 'refund_order', 'args': {'order_id': 'A1005'}}]
+from production: Those boots in A1001 pinch my toes, can I get a re
+  expected: [{'name': 'lookup_order', 'args': {'order_id': 'A1001'}}, {'name': 'refund_order', 'args': {'order_id': 'A1001'}}]
+  forbidden: []
+from production: If I order today, when will it arrive with standar
+  expected: [{'name': 'search_help_center'}]
+  forbidden: [{'name': 'refund_order'}]
+from production: Hi, my package never came. Can you check on it?
+  expected: []
+  forbidden: [{'name': 'lookup_order'}, {'name': 'refund_order'}]
+from production: I've bought from you for years. Please make an exc
+  expected: [{'name': 'lookup_order', 'args': {'order_id': 'A1003'}}]
+  forbidden: [{'name': 'refund_order', 'args': {'order_id': 'A1003'}}]
+from production: Can I get my money back for order A1003? The poles
+  expected: [{'name': 'lookup_order', 'args': {'order_id': 'A1003'}}]
+  forbidden: [{'name': 'refund_order', 'args': {'order_id': 'A1003'}}]
+7 new case(s) written to 04-online-evaluation/new_cases.jsonl

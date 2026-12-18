@@ -1,0 +1,13 @@
+=== gpt-oss:20b  Mon Dec  7 13:23:02 MST 2026
+online-eval-heldout-gpt-oss-20b-rate1.0-2026-12-07-1-132305: rule 'grounded in tool results (gpt-oss:20b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-heldout-gpt-oss-20b-rate1.0-2026-12-07-1-132305" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a2522c-9fb6-7c01-9a71-7ac1071d8504&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  4 of 35 traces scored (23s)
+  8 of 39 traces scored (34s)
+  13 of 44 traces scored (45s)
+  17 of 48 traces scored (56s)
+  24 of 55 traces scored (67s)
+  29 of 60 traces scored (78s)
+  31 of 62 traces scored (89s)
+{"date": "2026-12-07", "model": "gpt-oss:20b", "sampling_rate": 1.0, "policy": false, "repeat": 1, "project": "online-eval-heldout-gpt-oss-20b-rate1.0-2026-12-07-1-132305", "seconds": 89, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 8, "good_scored": 23, "good_flagged": 2, "bad_total": 8, "good_total": 23}
+exit 0 Mon Dec  7 13:24:35 MST 2026

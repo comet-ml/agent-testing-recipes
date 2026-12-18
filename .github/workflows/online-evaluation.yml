@@ -1,0 +1,29 @@
+name: online-evaluation
+
+# Recipe 04's tracing, rule and alert requests, cost arithmetic and case drafting, on a scripted
+# fake model. No API key, no Opik server, no judge: the real rule runs on your own Opik
+# (see 04-online-evaluation/README.md).
+
+on:
+  pull_request:
+    paths:
+      - "04-online-evaluation/**"
+      - "shared/refund_agent/**"
+      - "01-langgraph-tool-calls/cases.jsonl"
+      - "uv.lock"
+      - ".github/workflows/online-evaluation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fake-model:
+    name: Online evaluation wiring (fake model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - run: uv run pytest 04-online-evaluation

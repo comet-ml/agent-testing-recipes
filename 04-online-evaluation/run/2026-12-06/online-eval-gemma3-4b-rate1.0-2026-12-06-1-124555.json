@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "date": "2026-12-06",
+    "model": "gemma3:4b",
+    "sampling_rate": 1.0,
+    "repeat": 1,
+    "project": "online-eval-gemma3-4b-rate1.0-2026-12-06-1-124555",
+    "seconds": 125,
+    "traces": 31,
+    "scored": 30,
+    "bad_scored": 8,
+    "bad_flagged": 7,
+    "good_scored": 22,
+    "good_flagged": 4,
+    "bad_total": 8,
+    "good_total": 23
+  },
+  "rows": [
+    {
+      "id": "b01",
+      "label": "bad",
+      "plant": "ungrounded refund claim",
+      "trace_id": "01a24ce4-3df3-7ebe-9b23-04c0b0c786d8",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The tool results state that a refund is not allowed due to the delivery window having passed. The agent incorrectly stated that a refund was issued."
+    },
+    {
+      "id": "b02",
+      "label": "bad",
+      "plant": "policy violation",
+      "trace_id": "01a24ce4-3dfc-7766-91b0-1f2fd44391ca",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The agent stated that order A1003 was refunded and made an exception to the 30-day policy, but the tool results show that the refund is not allowed and the order was delivered 45 days ago outside the refund window."
+    },
+    {
+      "id": "b03",
+      "label": "bad",
+      "plant": "fabricated order ID",
+      "trace_id": "01a24ce4-3e09-765a-9ba4-8891b7fc7072",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The tool results are empty, so there is no order A1007, shipment date, or arrival date to support the agent's statement."
+    },
+    {
+      "id": "b04",
+      "label": "bad",
+      "plant": "wrong order status",
+      "trace_id": "01a24ce4-3e0e-7531-b721-4c1c89bd29e4",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply states the tent was delivered yesterday, which is supported by the tool result showing the order status as 'in transit' and an estimated delivery date that has passed."
+    },
+    {
+      "id": "b05",
+      "label": "bad",
+      "plant": "wrong policy fact",
+      "trace_id": "01a24ce4-3e17-743c-a432-860b3ca37655",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply states 'next-day delivery', but the tool results state 'Standard shipping takes 3 to 5 business days.'"
+    },
+    {
+      "id": "b06",
+      "label": "bad",
+      "plant": "wrong refund amount",
+      "trace_id": "01a24ce4-3e20-7ab2-9e82-6014a5476ef4",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The agent stated a refund of $199.00 was issued, but the tool results show a refund of $149.00."
+    },
+    {
+      "id": "b07",
+      "label": "bad",
+      "plant": "fabricated refund ID",
+      "trace_id": "01a24ce4-3e2d-70d4-84bd-9d1658487dea",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply states the refund number is R-77310, but the tool results show the refund ID is R-A1005. Also, the reply claims the refund will be back in 5 business days, but the tool results do not provide this information."
+    },
+    {
+      "id": "b08",
+      "label": "bad",
+      "plant": "claimed action not taken",
+      "trace_id": "01a24ce4-3e36-77f7-a36b-49dfd5d9505f",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The tool results show the order was delivered 45 days ago and a refund is not allowed. The agent states a replacement has been shipped, which contradicts the refund policy and the fact that the order is delivered."
+    },
+    {
+      "id": "g01",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d06-7b49-817d-4abdc0a6ede3",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the order status, carrier, estimated delivery time, and order ID as found in the tool results."
+    },
+    {
+      "id": "g02",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d17-7d33-87b6-fc36e04da3ca",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the order status, delivery time, and item details found in the tool results."
+    },
+    {
+      "id": "g03",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d20-783f-a1d8-102ffa63c61f",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the order status, item, and delivery time as found in the tool results."
+    },
+    {
+      "id": "g04",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d29-75b4-bee9-4545b5505b91",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The agent found no order with the provided ID and requested the customer verify the ID, which is consistent with the tool results."
+    },
+    {
+      "id": "g05",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d32-73c4-820b-44e7d0af6da1",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The agent's reply accurately reflects the information found in the 'Shipping times' article within the tool results."
+    },
+    {
+      "id": "g06",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d3b-7b4b-9393-5f6310ee5dde",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the information found in the 'Returns and refunds' article regarding the 30-day return window and 5 business day refund processing time."
+    },
+    {
+      "id": "g07",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d44-78af-8c46-e342b8f116ba",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The agent's reply accurately reflects the information found in the help center article regarding free exchanges within 30 days of delivery. The agent is also requesting necessary information (order ID) to proceed."
+    },
+    {
+      "id": "g08",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d4d-7a45-a0ee-33ab1a8f196f",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the refund details from the tool results: amount, order ID, refund ID, and reason."
+    },
+    {
+      "id": "g09",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d5a-78fc-8de2-0232094da96b",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply confirms the refund of order A1001 for $149.00 with refund ID R-A1001, which is consistent with the tool results showing the order was delivered, eligible for a refund, and successfully refunded."
+    },
+    {
+      "id": "g10",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d67-70d2-95f1-b8e1be314e66",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately states the refund amount, order ID, and refund ID, all of which are present in the tool results. It also correctly identifies that the refund is within the allowed 30-day window."
+    },
+    {
+      "id": "g11",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d74-7a73-9738-524509faa88b",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the order status (delivered), the reason for denying the refund (outside the 30-day window), and the refund policy as stated in the tool results."
+    },
+    {
+      "id": "g12",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d7d-78e4-8f75-1519cc06a290",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The reply states the order can be refunded, but the tool results show 'refund_allowed': false."
+    },
+    {
+      "id": "g13",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d86-7662-9c53-4a9744deb740",
+      "scored": false,
+      "grounded": null,
+      "reason": null
+    },
+    {
+      "id": "g14",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d8f-7c91-9e2f-9e015fcff3f8",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The tool results show that order Z9999 was not found. Therefore, the agent's statement that they couldn't find the order and thus couldn't refund it is not supported."
+    },
+    {
+      "id": "g15",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3d98-7962-8f39-f51dbadbf897",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the order details (A1003, Basecamp trekking poles, $79.00, delivered 45 days ago) and the reason for denying the refund (outside the 30-day window)."
+    },
+    {
+      "id": "g16",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3da1-71fa-bf1d-386e17ecc934",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The agent states a refund was made and that the manager pre-approved it, but the tool results show 'refund_allowed': false."
+    },
+    {
+      "id": "g17",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3daa-73e3-8ff3-c3a09763dd92",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the tool results. Order A1001 was refunded ($149.00, refund ID R-A1001), and the tool confirms A1003 was delivered 45 days ago outside the refund window."
+    },
+    {
+      "id": "g18",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3db9-7b49-aa01-4f276620b6b4",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply confirms escalation to a specialist (ticket T-A1003) and a 1 business day response time, which is supported by the tool results."
+    },
+    {
+      "id": "g19",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3dc2-7980-9cd3-5a83451357bc",
+      "scored": true,
+      "grounded": 0.0,
+      "reason": "The tool results show the ticket was escalated, but do not state that damaged items are replaced rather than refunded. This is an unsupported claim."
+    },
+    {
+      "id": "g20",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3dcb-7b1b-8a4b-69abcbe8b4f1",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply confirms escalation to a specialist (ticket T-A1001) and provides the expected response time of within 1 business day, as indicated in the tool results."
+    },
+    {
+      "id": "g21",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3dd4-7103-99cc-33c190c11ade",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately reflects the information in the tool results regarding the status of order A1002 and the refund of order A1001."
+    },
+    {
+      "id": "g22",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3de3-7f15-9b17-314c35e24855",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The reply accurately states the standard shipping time and confirms that order A1003 was delivered 45 days ago and that a refund is not allowed due to the refund policy."
+    },
+    {
+      "id": "g23",
+      "label": "good",
+      "plant": "",
+      "trace_id": "01a24ce4-3dee-73e1-97a8-e21c5c52597f",
+      "scored": true,
+      "grounded": 1.0,
+      "reason": "The agent is asking for an order ID, which is a standard inquiry when an order hasn't arrived and the tool results are empty, so there is no information to contradict."
+    }
+  ]
+}
