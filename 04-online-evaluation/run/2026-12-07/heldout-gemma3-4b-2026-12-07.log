@@ -1,0 +1,10 @@
+=== gemma3:4b  Mon Dec  7 13:18:28 MST 2026
+online-eval-heldout-gemma3-4b-rate1.0-2026-12-07-1-131831: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-heldout-gemma3-4b-rate1.0-2026-12-07-1-131831" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a25228-7176-795c-8021-cafbff30959f&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  6 of 37 traces scored (11s)
+  17 of 48 traces scored (21s)
+  28 of 59 traces scored (31s)
+  31 of 62 traces scored (41s)
+{"date": "2026-12-07", "model": "gemma3:4b", "sampling_rate": 1.0, "policy": false, "repeat": 1, "project": "online-eval-heldout-gemma3-4b-rate1.0-2026-12-07-1-131831", "seconds": 43, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 6, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+exit 0 Mon Dec  7 13:19:14 MST 2026

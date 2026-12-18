@@ -1,0 +1,40 @@
+online-eval-gemma3-4b-rate1.0-2026-12-06-1-124555: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-2026-12-06-1-124555" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24ce4-3d06-7b49-817d-4abdc0a6ede3&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (1s)
+  9 of 40 traces scored (11s)
+  21 of 51 traces scored (22s)
+  30 of 62 traces scored (33s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 1.0, "repeat": 1, "project": "online-eval-gemma3-4b-rate1.0-2026-12-06-1-124555", "seconds": 125, "traces": 31, "scored": 30, "bad_scored": 8, "bad_flagged": 7, "good_scored": 22, "good_flagged": 4, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate1.0-2026-12-06-2-124801: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-2026-12-06-2-124801" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24ce6-260e-78ba-9907-fedf2187564b&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  3 of 35 traces scored (11s)
+  15 of 47 traces scored (22s)
+  27 of 59 traces scored (32s)
+  30 of 62 traces scored (42s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 1.0, "repeat": 2, "project": "online-eval-gemma3-4b-rate1.0-2026-12-06-2-124801", "seconds": 135, "traces": 31, "scored": 30, "bad_scored": 8, "bad_flagged": 7, "good_scored": 22, "good_flagged": 4, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate1.0-2026-12-06-3-125015: rule 'grounded in tool results (gemma3:4b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate1.0-2026-12-06-3-125015" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24ce8-34a3-72b6-8ed8-1354de3c443f&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  4 of 35 traces scored (11s)
+  18 of 49 traces scored (21s)
+  30 of 62 traces scored (32s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 1.0, "repeat": 3, "project": "online-eval-gemma3-4b-rate1.0-2026-12-06-3-125015", "seconds": 124, "traces": 31, "scored": 30, "bad_scored": 8, "bad_flagged": 7, "good_scored": 22, "good_flagged": 4, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate0.5-2026-12-06-1-125219: rule 'grounded in tool results (gemma3:4b, 50% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate0.5-2026-12-06-1-125219" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24cea-18bc-748e-93bb-421f7be5e819&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  6 of 37 traces scored (11s)
+  17 of 48 traces scored (21s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 0.5, "repeat": 1, "project": "online-eval-gemma3-4b-rate0.5-2026-12-06-1-125219", "seconds": 113, "traces": 31, "scored": 17, "bad_scored": 4, "bad_flagged": 4, "good_scored": 13, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate0.5-2026-12-06-2-125413: rule 'grounded in tool results (gemma3:4b, 50% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate0.5-2026-12-06-2-125413" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24ceb-d363-7c61-869d-138ad255b2c8&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  3 of 35 traces scored (11s)
+  13 of 45 traces scored (21s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 0.5, "repeat": 2, "project": "online-eval-gemma3-4b-rate0.5-2026-12-06-2-125413", "seconds": 113, "traces": 31, "scored": 13, "bad_scored": 4, "bad_flagged": 3, "good_scored": 9, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gemma3-4b-rate0.5-2026-12-06-3-125606: rule 'grounded in tool results (gemma3:4b, 50% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gemma3-4b-rate0.5-2026-12-06-3-125606" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a24ced-8c5d-7cbf-bc3f-413d4b7c60f6&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  5 of 36 traces scored (11s)
+  19 of 50 traces scored (21s)
+{"date": "2026-12-06", "model": "gemma3:4b", "sampling_rate": 0.5, "repeat": 3, "project": "online-eval-gemma3-4b-rate0.5-2026-12-06-3-125606", "seconds": 113, "traces": 31, "scored": 19, "bad_scored": 7, "bad_flagged": 6, "good_scored": 12, "good_flagged": 2, "bad_total": 8, "good_total": 23}

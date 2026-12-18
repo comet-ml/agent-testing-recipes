@@ -1,0 +1,6 @@
+judge tokens, average of 31 calls in 'online-eval-gemma3-4b-rate1.0-2026-12-06-1-124555': 433 in, 71 out
+judged traces per day:   1,000
+cost per judged trace:   $0.000000
+cost per day:            $0.00
+cost per month (30 days): $0.00
+(prices are the ones you passed in, not looked up)

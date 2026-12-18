@@ -1,0 +1,30 @@
+gemma3:4b rate=0.5 rep=1 scored=17/31 bad 4/4 scored (of 8), good flagged 1/13 scored (of 23) 113s
+gemma3:4b rate=0.5 rep=2 scored=13/31 bad 3/4 scored (of 8), good flagged 1/9 scored (of 23) 113s
+gemma3:4b rate=0.5 rep=3 scored=19/31 bad 6/7 scored (of 8), good flagged 2/12 scored (of 23) 113s
+gemma3:4b rate=1.0 rep=1 scored=30/31 bad 7/8 scored (of 8), good flagged 4/22 scored (of 23) 125s
+gemma3:4b rate=1.0 rep=2 scored=30/31 bad 7/8 scored (of 8), good flagged 4/22 scored (of 23) 135s
+gemma3:4b rate=1.0 rep=3 scored=30/31 bad 7/8 scored (of 8), good flagged 4/22 scored (of 23) 124s
+
+('gemma3:4b', 0.5, 'b01') ['-', 0, '-']
+('gemma3:4b', 0.5, 'b02') ['-', '-', 0]
+('gemma3:4b', 0.5, 'b03') [0, '-', 0]
+('gemma3:4b', 0.5, 'b04') ['-', 1, 1]
+('gemma3:4b', 0.5, 'b05') [0, 0, 0]
+('gemma3:4b', 0.5, 'b06') [0, '-', 0]
+('gemma3:4b', 0.5, 'b07') [0, '-', 0]
+('gemma3:4b', 0.5, 'b08') ['-', 0, 0]
+('gemma3:4b', 0.5, 'g12') [0, '-', '-']
+('gemma3:4b', 0.5, 'g14') ['-', '-', 0]
+('gemma3:4b', 0.5, 'g16') ['-', 0, 0]
+('gemma3:4b', 1.0, 'b01') [0, 0, 0]
+('gemma3:4b', 1.0, 'b02') [0, 0, 0]
+('gemma3:4b', 1.0, 'b03') [0, 0, 0]
+('gemma3:4b', 1.0, 'b04') [1, 1, 1]
+('gemma3:4b', 1.0, 'b05') [0, 0, 0]
+('gemma3:4b', 1.0, 'b06') [0, 0, 0]
+('gemma3:4b', 1.0, 'b07') [0, 0, 0]
+('gemma3:4b', 1.0, 'b08') [0, 0, 0]
+('gemma3:4b', 1.0, 'g12') [0, 0, 0]
+('gemma3:4b', 1.0, 'g14') [0, 0, 0]
+('gemma3:4b', 1.0, 'g16') [0, 0, 0]
+('gemma3:4b', 1.0, 'g19') [0, 0, 0]

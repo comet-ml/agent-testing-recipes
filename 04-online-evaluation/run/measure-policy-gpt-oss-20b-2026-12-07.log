@@ -1,0 +1,33 @@
+online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-1-114042: rule 'grounded in tool results (gpt-oss:20b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-1-114042" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251ce-e3ec-79dc-876e-d3a10f02f4e8&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (0s)
+  5 of 36 traces scored (32s)
+  11 of 42 traces scored (43s)
+  16 of 46 traces scored (54s)
+  19 of 50 traces scored (65s)
+  24 of 54 traces scored (79s)
+  28 of 59 traces scored (93s)
+  31 of 62 traces scored (104s)
+{"date": "2026-12-07", "model": "gpt-oss:20b", "sampling_rate": 1.0, "policy": true, "repeat": 1, "project": "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-1-114042", "seconds": 105, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 8, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-2-114227: rule 'grounded in tool results (gpt-oss:20b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-2-114227" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251d0-7f10-754b-9272-e2cce491fa3c&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (3s)
+  5 of 36 traces scored (14s)
+  10 of 41 traces scored (26s)
+  13 of 44 traces scored (41s)
+  19 of 50 traces scored (53s)
+  24 of 55 traces scored (64s)
+  29 of 60 traces scored (75s)
+  31 of 62 traces scored (85s)
+{"date": "2026-12-07", "model": "gpt-oss:20b", "sampling_rate": 1.0, "policy": true, "repeat": 2, "project": "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-2-114227", "seconds": 86, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 8, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
+online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-3-114354: rule 'grounded in tool results (gpt-oss:20b, 100% of traces)', replaying 31 messages
+OPIK: Started logging traces to the "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-3-114354" project at http://localhost:5173/api/v1/session/redirect/projects/?trace_id=01a251d1-d170-77c6-812e-081b432e5c36&path=aHR0cDovL2xvY2FsaG9zdDo1MTczL2FwaQ==.
+  0 of 31 traces scored (1s)
+  3 of 34 traces scored (13s)
+  8 of 39 traces scored (24s)
+  13 of 44 traces scored (35s)
+  16 of 47 traces scored (47s)
+  22 of 53 traces scored (58s)
+  26 of 57 traces scored (69s)
+  31 of 61 traces scored (81s)
+{"date": "2026-12-07", "model": "gpt-oss:20b", "sampling_rate": 1.0, "policy": true, "repeat": 3, "project": "online-eval-gpt-oss-20b-rate1.0-policy-2026-12-07-3-114354", "seconds": 82, "traces": 31, "scored": 31, "bad_scored": 8, "bad_flagged": 8, "good_scored": 23, "good_flagged": 1, "bad_total": 8, "good_total": 23}
